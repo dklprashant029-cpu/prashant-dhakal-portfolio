@@ -1,0 +1,37 @@
+/* The site's own styles sit in a layer below the utilities, so a Tailwind class on an element wins.
+   Tailwind's reset (preflight) is left out because it would change the existing design. */
+@layer theme, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./style.css" layer(components);
+@import "./motion.css" layer(components);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+/* Only these files are searched for class names */
+@source "../index.html";
+@source "./**/*.{js,jsx}";
+
+/* night:... applies while the page is in night mode */
+@custom-variant night (&:where(.night, .night *));
+
+/* The site's colours and fonts as utilities: bg-page, text-clay, border-rule, font-display...
+   They point at the variables in style.css, so they follow day and night by themselves. */
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-clay: var(--clay);
+  --color-clay-dark: var(--clay-dark);
+  --color-green: var(--green);
+  --color-wood: var(--wood);
+  --color-edge: var(--edge);
+  --color-brass: var(--brass);
+  --color-brass-light: var(--brass-light);
+  --color-rule: var(--rule);
+  --color-rule-dark: var(--rule-dark);
+  --color-parch: var(--parch);
+  --color-yellow: var(--yellow);
+  --color-navy: var(--navy);
+  --color-band: var(--band);
+  --font-display: var(--display);
+  --font-mono: var(--mono);
+}

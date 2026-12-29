@@ -1,0 +1,124 @@
+/* Movement only. How things look at rest is in style.css */
+
+/* Prayer flags unfurl under the header as the page is read */
+@supports(animation-timeline:scroll()){
+  header::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px;pointer-events:none;clip-path:inset(0 100% 0 0);
+    background:repeating-linear-gradient(90deg,#2f6fb5 0 18px,transparent 18px 24px,#e98a3a 24px 42px,transparent 42px 48px,#c62f3a 48px 66px,transparent 66px 72px,#3f8a4a 72px 90px,transparent 90px 96px,#ffd509 96px 114px,transparent 114px 120px);
+    animation:unfurl linear both;animation-timeline:scroll(root)}
+}
+@keyframes unfurl{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+/* Arriving */
+[data-rise='']{opacity:0}
+[data-rise=in]{animation:rise .55s cubic-bezier(.2,.8,.3,1) var(--wait,0s) backwards}
+@keyframes rise{from{opacity:0;translate:0 26px}}
+.step[data-rise=in]{animation:build .6s steps(12) var(--wait,0s) backwards}
+@keyframes build{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+.langs p[data-rise=in]{animation-name:slide}
+@keyframes slide{from{opacity:0;translate:-40px 0}}
+.frame[data-rise='']::before{transform:translateY(100%)}
+.frame[data-rise=in]::before{animation:climb .7s steps(9) .2s backwards}
+@keyframes climb{from{transform:translateY(100%)}}
+
+/* The name lands letter by letter */
+.hero h1 b{display:inline-block;font-weight:inherit;white-space:nowrap}
+.hero h1 i{display:inline-block;position:relative;font-style:normal;animation:land .5s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*35ms) backwards;transition:translate .25s cubic-bezier(.3,1.8,.5,1)}
+@keyframes land{from{opacity:0;translate:0 -34px}}
+
+/* The moon floats among twinkling stars, while thin clouds cross it. Held still by day, when it can't be seen */
+.orb.moon svg{animation:float 7s steps(6) infinite}
+.spark{animation:twinkle 3.2s steps(5) infinite}
+.s2{animation-delay:-.9s}.s3{animation-delay:-1.7s}.s4{animation-delay:-2.5s}
+.wisp{animation:drift 15s steps(220) infinite,fade 15s steps(8) infinite} /* steps of about a pixel: as smooth as this needs, without a redraw every frame */
+.wisp.high{animation-duration:22s,22s;animation-delay:-9s,-9s}
+:root:not(.night) .orb.moon *{animation-play-state:paused}
+@keyframes float{50%{translate:0 4%}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.1}}
+@keyframes drift{from{translate:-11px 0}to{translate:13px 0}}
+@media(hover:hover){.sun:hover .spark{animation-duration:1.2s}}
+
+/* The student's laptop window */
+.open .say{animation:pop .25s steps(5)}
+.say i{animation:blink-off 1.1s steps(1) infinite}
+@keyframes pop{from{clip-path:inset(100% 0 -26px 30%);translate:0 10px}to{clip-path:inset(0 -8px -26px 0);translate:0 0}}
+
+/* Between day and night the name changes colour one letter after another, from the left, where the stars come in */
+h1.turning i{color:color-mix(in srgb,var(--ink-day),var(--ink-night) calc(clamp(0,(var(--turn) - .15)*2.4 - var(--i)*.05,1)*100%))}
+
+/* The day/night button: the old word rolls out as the new one rolls in */
+.word{display:inline-block;position:relative;white-space:nowrap;clip-path:inset(0);transition:width .45s cubic-bezier(.3,.8,.3,1)}
+.word>span{display:inline-block}
+.roll>span{animation:roll-in .45s cubic-bezier(.3,.8,.3,1)}
+.roll::before{content:attr(data-old);position:absolute;left:0;top:0;opacity:0;animation:roll-out .45s cubic-bezier(.3,.8,.3,1)}
+@keyframes roll-in{from{translate:0 100%;opacity:0}}
+@keyframes roll-out{from{opacity:1}to{translate:0 -100%;opacity:0}}
+
+/* Code types itself in, then prints */
+pre .line{display:block;animation:type .35s steps(18) calc(var(--i)*90ms) backwards}
+.out span{display:inline-block;animation:type .5s steps(23) .8s backwards}
+.out::after{content:"";display:inline-block;width:9px;height:1em;margin:0 -15px 0 6px;vertical-align:-2px;background:#ecd290;animation:blink-off 1.1s steps(1) infinite}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes blink-off{50%{opacity:0}}
+
+/* The student on the education steps. Education.jsx moves them */
+.steps{position:relative}
+.walker{position:absolute;left:0;top:0;width:28px;height:56px;pointer-events:none;opacity:0}
+.walker.here{opacity:1}
+.walker.here svg{animation:land .35s cubic-bezier(.3,1.3,.5,1)}
+.walker.left span{scale:-1 1}
+.walker span,.walker svg{display:block;width:100%;height:100%}
+.walker .b{opacity:0}
+.walker.walk .a{animation:blink-off .26s steps(1) infinite}
+.walker.walk .b{animation:blink-on .26s steps(1) infinite}
+@keyframes blink-on{50%{opacity:1}}
+
+/* Lamp light on the contact page. It rests by the words, and follows a mouse */
+.contact{position:relative;overflow:hidden}
+.contact .wrap{position:relative}
+.contact::before{content:"";position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,206,120,.3),rgba(255,190,100,.12) 50%,transparent);
+  translate:calc(var(--mx,-.45)*50vw) calc(var(--my,-.3)*40vh);transition:translate .5s cubic-bezier(.2,.7,.3,1);animation:flicker 4s ease-in-out infinite}
+@keyframes flicker{30%{opacity:.86}45%{opacity:1}70%{opacity:.8}}
+
+/* Under the mouse */
+@media(hover:hover){
+  .hero h1 i::after{content:"";position:absolute;inset:0 0 -12px} /* so a letter that hops stays under the mouse */
+  .hero h1 i:hover{translate:0 -10px}
+  .hero h1 i:hover+i,.hero h1 i:has(+i:hover){translate:0 -4px}
+
+  .sign:hover{animation:swing .9s ease-in-out;transform-origin:50% -14px}
+  nav a{background:linear-gradient(var(--clay),var(--clay)) 0 100%/0 2px no-repeat;transition:background-size .25s steps(6)}
+  nav a:not([aria-current=page]):hover{border-color:transparent;background-size:100% 2px}
+  .btn{transition:transform .12s,box-shadow .12s}
+
+  /* the window floats over its panel, and its hard shadow gives the height away */
+  .frame::before{inset:0 -14px -14px;translate:calc(var(--mx,0)*-10px) calc(var(--my,0)*-6px + 6px);transition:translate .3s ease-out}
+  .frame .win{--drop:10px;translate:calc(var(--mx,0)*7px) calc(var(--my,0)*5px);transition:translate .3s ease-out,box-shadow .3s ease-out;
+    box-shadow:calc(var(--drop) - var(--mx,0)*7px) calc(var(--drop) - var(--my,0)*5px) 0 var(--edge)}
+
+  tbody tr:hover th{background:var(--brass-light);color:var(--edge)}
+  td button{transition:background-color .15s}
+  td button:hover{background-color:#f7f1e2}
+  .tabs button:not([aria-selected=true]):hover{background:#fffaf0}
+
+  ul.pix li::before{transition:rotate .3s steps(3),scale .3s steps(3)}
+  ul.pix li:hover::before{rotate:90deg;scale:1.4}
+  .langs p{transition:translate .2s,box-shadow .2s}
+  .langs p:hover{translate:0 -4px;box-shadow:0 8px 0 #14241c}
+  .step .big{transition:translate .3s cubic-bezier(.3,1.7,.5,1)}
+  .step:hover .big{translate:0 -6px}
+}
+@media(hover:hover) and (max-width:760px){.frame .win{--drop:6px}}
+@keyframes swing{20%{rotate:3deg}45%{rotate:-2.4deg}70%{rotate:1.2deg}}
+
+/* Changing page: the old page leaves up a staircase */
+::view-transition{pointer-events:none}
+::view-transition-group(root){animation:none}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:none}
+::view-transition-old(root){z-index:1;animation:leave .5s cubic-bezier(.5,0,.3,1) both}
+@keyframes leave{
+  from{clip-path:polygon(0 0,100% 0,100% 100%,80% 100%,80% 112%,60% 112%,60% 124%,40% 124%,40% 136%,20% 136%,20% 148%,0 148%)}
+  to{clip-path:polygon(0 -60%,100% -60%,100% -60%,80% -60%,80% -48%,60% -48%,60% -36%,40% -36%,40% -24%,20% -24%,20% -12%,0 -12%)}
+}
+@media print{[data-rise]{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}header::after{display:none}}
