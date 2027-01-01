@@ -17,6 +17,7 @@ export default function Contact(){
     <div className="actions">
       <button className="btn" id="copy" type="button" onClick={copy}>{note||'Copy email'}</button>
       <a className="btn" href="https://www.linkedin.com/in/prashant-dhakal-b04060352" target="_blank" rel="noopener">LinkedIn</a>
+      <a className="btn" href="https://github.com/dklprashant029-cpu" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div></section>;
 }

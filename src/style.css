@@ -158,4 +158,5 @@ footer.timber{border-top-width:2px}
   pre{padding:16px;font-size:13px}
   table{font-size:13px}.num{width:28px}td button{padding:8px 6px}
 }
+@media(max-width:480px){nav{flex-wrap:wrap}html{scroll-padding-top:164px}} /* five links need two rows */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}

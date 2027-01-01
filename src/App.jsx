@@ -6,6 +6,7 @@ import {draw,flip,mountField,useNight} from './sky.js';
 import NightLabel from './NightLabel.jsx';
 import Home from './pages/Home.jsx';
 import Skills from './pages/Skills.jsx';
+import Projects from './pages/Projects.jsx';
 import Leadership from './pages/Leadership.jsx';
 import Education from './pages/Education.jsx';
 import Contact from './pages/Contact.jsx';
@@ -32,7 +33,7 @@ function Layout({how}){
     <header><div className="wrap">
       <Link className="sign" to="/">Prashant Dhakal</Link>
       <nav aria-label="Main">
-        <NavLink to="/skills">Skills</NavLink><NavLink to="/leadership">Leadership</NavLink><NavLink to="/education">Education</NavLink><NavLink to="/contact">Contact</NavLink>
+        <NavLink to="/skills">Skills</NavLink><NavLink to="/projects">Projects</NavLink><NavLink to="/leadership">Leadership</NavLink><NavLink to="/education">Education</NavLink><NavLink to="/contact">Contact</NavLink>
       </nav>
     </div></header>
     <main id="main" ref={main} tabIndex={-1}><Outlet/></main>
@@ -58,6 +59,7 @@ export default function App(){
   return <Routes location={shown.at}><Route element={<Layout how={shown.how}/>}>
     <Route index element={<Home/>}/>
     <Route path="skills" element={<Skills/>}/>
+    <Route path="projects" element={<Projects/>}/>
     <Route path="leadership" element={<Leadership/>}/>
     <Route path="education" element={<Education/>}/>
     <Route path="contact" element={<Contact/>}/>
